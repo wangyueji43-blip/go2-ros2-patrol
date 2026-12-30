@@ -1,0 +1,12 @@
+build/
+install/
+log/
+reports/
+__pycache__/
+*.pyc
+.vscode/
+.env
+.venv/
+assets/unitree_go2/
+go2_ros2_ws/*.db3
+*.pt

@@ -1,0 +1,7 @@
+# 自己的 Python 脚本读取这个文件。所有目标都在 map 中，角度单位为度。
+timeout_s: 60
+points:
+  - {name: 货架A, x: 2.5, y: 2.9, yaw_deg: 0}
+  - {name: 货架B, x: 5.5, y: 0.0, yaw_deg: 0}
+  - {name: 仓库深处, x: 8.5, y: 2.9, yaw_deg: 90}
+  - {name: 原点, x: 0.0, y: 0.0, yaw_deg: 0}

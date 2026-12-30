@@ -1,0 +1,27 @@
+amcl:
+  ros__parameters:
+    # 1. map → odom 由 AMCL 广播，其余 TF 已由 go2_ros 提供。
+    global_frame_id: map
+    odom_frame_id: odom
+    base_frame_id: base_link
+    tf_broadcast: true
+
+    # 2. 每次从一圈扫描中选取部分光束，与静态地图匹配。
+    scan_topic: /scan
+    laser_model_type: likelihood_field
+    max_beams: 60
+
+    # 3. Go2 可以横移，用全向模型近似平面运动。
+    robot_model_type: "nav2_amcl::OmniMotionModel"
+    update_min_d: 0.1       # 米
+    update_min_a: 0.1       # 弧度
+    min_particles: 500
+    max_particles: 2000
+
+    # 4. 仅用于从本场景出生点重新启动的仿真。
+    set_initial_pose: true
+    initial_pose:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+      yaw: 0.0

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="566" viewBox="0 0 1120 566" font-family="DejaVu Sans,Arial,sans-serif"><title>Go2 training, navigation and feedback</title><rect width="1120" height="566" rx="16" fill="#0c192a"/>
+<defs><marker id="aa" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffbc80"/></marker></defs>
+<defs><marker id="ab" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#59e4cd"/></marker></defs>
+<defs><marker id="ac" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#95bdff"/></marker></defs>
+<text x="30" y="37" fill="#ffbc80" font-size="17" font-weight="700">01    /    POLICY TRAINING</text>
+<text x="30" y="212" fill="#59e4cd" font-size="17" font-weight="700">02    /    PATROL AND CONTROL</text>
+<rect x="30" y="56" width="325" height="88" rx="10" fill="#192f45" stroke="#ffbc80"/>
+<text x="46" y="91" fill="#ffbc80" font-size="21" font-weight="700">Go2 flat terrain</text>
+<text x="46" y="120" fill="#eaf2ff" font-size="18" font-weight="400">mjlab + MuJoCo Warp</text>
+<rect x="395" y="56" width="325" height="88" rx="10" fill="#192f45" stroke="#ffbc80"/>
+<text x="411" y="91" fill="#ffbc80" font-size="21" font-weight="700">RSL-RL  /  PPO</text>
+<text x="411" y="120" fill="#eaf2ff" font-size="18" font-weight="400">Velocity tracking + gait</text>
+<rect x="760" y="56" width="325" height="88" rx="10" fill="#192f45" stroke="#ffbc80"/>
+<text x="776" y="91" fill="#ffbc80" font-size="21" font-weight="700">ONNX actor</text>
+<text x="776" y="120" fill="#eaf2ff" font-size="18" font-weight="400">47 inputs  →  12 actions</text>
+<rect x="30" y="237" width="325" height="88" rx="10" fill="#192f45" stroke="#59e4cd"/>
+<text x="46" y="272" fill="#59e4cd" font-size="21" font-weight="700">Patrol client</text>
+<text x="46" y="301" fill="#eaf2ff" font-size="18" font-weight="400">YAML  ·  NavigateToPose</text>
+<rect x="395" y="237" width="325" height="88" rx="10" fill="#192f45" stroke="#59e4cd"/>
+<text x="411" y="272" fill="#59e4cd" font-size="21" font-weight="700">Nav2  /  20 Hz control</text>
+<text x="411" y="301" fill="#eaf2ff" font-size="18" font-weight="400">NavFn A*  +  MPPI Omni</text>
+<rect x="760" y="237" width="325" height="88" rx="10" fill="#192f45" stroke="#59e4cd"/>
+<text x="776" y="272" fill="#59e4cd" font-size="21" font-weight="700">C++ policy  /  50 Hz</text>
+<text x="776" y="301" fill="#eaf2ff" font-size="18" font-weight="400">ONNX Runtime  ·  q₀ + 0.25a</text>
+<rect x="30" y="414" width="325" height="88" rx="10" fill="#192f45" stroke="#95bdff"/>
+<text x="46" y="449" fill="#95bdff" font-size="21" font-weight="700">AMCL + static map</text>
+<text x="46" y="478" fill="#eaf2ff" font-size="18" font-weight="400">SLAM Toolbox map  ·  5 cm</text>
+<rect x="395" y="414" width="325" height="88" rx="10" fill="#192f45" stroke="#95bdff"/>
+<text x="411" y="449" fill="#95bdff" font-size="21" font-weight="700">ROS 2 bridge</text>
+<text x="411" y="478" fill="#eaf2ff" font-size="18" font-weight="400">/odom 50 Hz  ·  /scan 10 Hz</text>
+<rect x="760" y="414" width="325" height="88" rx="10" fill="#192f45" stroke="#95bdff"/>
+<text x="776" y="449" fill="#95bdff" font-size="21" font-weight="700">MuJoCo  /  200 Hz</text>
+<text x="776" y="478" fill="#eaf2ff" font-size="18" font-weight="400">12 PD actuators  ·  Go2</text>
+<path d="M355 100h37" fill="none" stroke="#ffbc80" stroke-width="2.5" marker-end="url(#aa)"/>
+<path d="M355 281h37" fill="none" stroke="#59e4cd" stroke-width="2.5" marker-end="url(#ab)"/>
+<path d="M395 458h-37" fill="none" stroke="#95bdff" stroke-width="2.5" marker-end="url(#ac)"/>
+<path d="M720 100h37" fill="none" stroke="#ffbc80" stroke-width="2.5" marker-end="url(#aa)"/>
+<path d="M720 281h37" fill="none" stroke="#59e4cd" stroke-width="2.5" marker-end="url(#ab)"/>
+<path d="M760 458h-37" fill="none" stroke="#95bdff" stroke-width="2.5" marker-end="url(#ac)"/>
+<path d="M922 144V234" fill="none" stroke="#ffbc80" stroke-width="2.5" marker-end="url(#aa)"/>
+<text x="935" y="196" fill="#ffbc80" font-size="16" font-weight="400">load weights</text>
+<path d="M870 325V411" fill="none" stroke="#59e4cd" stroke-width="2.5" marker-end="url(#ab)"/>
+<text x="776" y="375" fill="#59e4cd" font-size="16" font-weight="400">targets</text>
+<path d="M968 414V328" fill="none" stroke="#95bdff" stroke-width="2.5" marker-end="url(#ac)"/>
+<text x="979" y="375" fill="#95bdff" font-size="16" font-weight="400">state</text>
+<path d="M190 414V366H534V328" fill="none" stroke="#95bdff" stroke-width="2.5" marker-end="url(#ac)"/>
+<text x="209" y="355" fill="#95bdff" font-size="16" font-weight="400">map → odom</text>
+<text x="659" y="228" fill="#59e4cd" font-size="17" font-weight="400">/cmd_vel</text>
+<text x="30" y="542" fill="#95bdff" font-size="17" font-weight="700">03    /    LOCALIZATION AND SIMULATED SENSOR FEEDBACK</text>
+</svg>

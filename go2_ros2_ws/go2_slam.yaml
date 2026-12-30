@@ -1,0 +1,163 @@
+slam_toolbox:
+  ros__parameters: #表示下面的内容是提供给这个节点的 ROS 2 参数。
+
+    # Plugin params
+    solver_plugin: solver_plugins::CeresSolver #使用ceres求解器进行优化
+    ceres_linear_solver: SPARSE_NORMAL_CHOLESKY
+    ceres_preconditioner: SCHUR_JACOBI
+    ceres_trust_strategy: LEVENBERG_MARQUARDT
+    ceres_dogleg_type: TRADITIONAL_DOGLEG
+    ceres_loss_function: None
+
+# | 参数 | 含义 |
+# |---|---|
+# | ⭐ solver_plugin | 选择优化求解器，这里使用 Ceres |
+# | ceres_linear_solver | 线性方程求解方式，适合处理稀疏矩阵 |
+# | ceres_preconditioner | 预条件器，部分迭代求解方法使用 |
+# | ⭐ ceres_trust_strategy | 非线性优化中的信赖域策略，这里使用 LM |
+# | ceres_dogleg_type | 选择 Dogleg 优化策略的具体变体，当前使用LM时不生效 |
+# | ceres_loss_function | 鲁棒损失函数，当前没有额外指定 |
+
+
+    # ROS Parameters
+    odom_frame: odom #里程计坐标系
+    map_frame: map #地图坐标系
+    base_frame: base_link #base_footprint
+    scan_topic: /scan #激光雷达
+    use_map_saver: true
+    mode: mapping #localization
+
+    # if you'd like to immediately start continuing a map at a given pose
+    # or at the dock, but they are mutually exclusive, if pose is given
+    # will use pose
+    #map_file_name: test_steve
+    # map_start_pose: [0.0, 0.0, 0.0]
+    #map_start_at_dock: true
+
+  # | 参数 | 含义 |
+  # |---|---|
+  # | map_file_name | 保存的位姿图文件 |
+  # | map_start_pose | 指定机器人开始时的二维位姿 |
+  # | map_start_at_dock | 从指定的起始停靠位姿开始 |
+
+    debug_logging: false
+    throttle_scans: 1
+    transform_publish_period: 0.02 #if 0 never publishes odometry
+    map_update_interval: 1.0 #目标地图发布更新间隔为1s
+    resolution: 0.05 #每个格子代表显示中的5cm
+    restamp_tf: false
+    min_laser_range: 0.05 #for rastering images
+    max_laser_range: 15.0 #for rastering images
+    minimum_time_interval: 0.2
+    transform_timeout: 0.2
+    tf_buffer_duration: 30.0
+    stack_size_to_use: 40000000 #// program needs a larger stack size to serialize large maps
+    enable_interactive_mode: true
+
+# | 参数 | 当前值 | 含义 |
+# |---|---:|---|
+# | debug_logging | false | 关闭详细调试日志 |
+# | throttle_scans | 1 | 同步模式下的扫描抽取设置 |
+# | ⭐ transform_publish_period | 0.02 | 发布 map→odom 变换的周期，目标50Hz |
+# | ⭐ map_update_interval | 1.0 | 更新占据栅格地图的目标间隔为1秒 |
+# | ⭐ resolution | 0.05 | 每个栅格代表5厘米 |
+# | restamp_tf | false | 保留基于扫描时间的 TF 时间戳策略 |
+# | ⭐ min_laser_range | 0.05 | 地图栅格化使用的最小雷达距离 |
+# | ⭐ max_laser_range | 15.0 | 地图栅格化使用的最大雷达距离 |
+# | minimum_time_interval | 0.2 | 官方说明中的同步模式扫描处理最小时间间隔 |
+# | transform_timeout | 0.2 | TF 时间容差相关参数，单位秒 |
+# | tf_buffer_duration | 30.0 | TF 历史数据缓存时长 |
+# | stack_size_to_use | 40000000 | 为大型地图序列化等操作设置栈空间 |
+# | enable_interactive_mode | true | 支持交互式位姿图操作 |
+
+
+
+    # General Parameters
+    use_scan_matching: true
+    use_scan_barycenter: true
+    minimum_travel_distance: 0.15 #15cm
+    minimum_travel_heading: 0.15
+    check_min_dist_and_heading_precisely: false
+    scan_buffer_size: 10
+    scan_buffer_maximum_scan_distance: 10.0
+
+#     | 参数 | 含义 |
+# |---|---|
+# | ⭐ use_scan_matching | 是否启用扫描匹配 |
+# | use_scan_barycenter | 是否在有关匹配计算中使用扫描点的几何中心 |
+# | ⭐ minimum_travel_distance | 插入新扫描节点的最小移动距离参数 |
+# | ⭐ minimum_travel_heading | 插入新扫描节点的最小朝向变化参数 |
+# | check_min_dist_and_heading_precisely | 是否启用更精确的距离和朝向门槛检查 |
+# | scan_buffer_size | 局部扫描匹配缓存的扫描数量 |
+# | scan_buffer_maximum_scan_distance | 扫描缓存允许覆盖的最大距离 |
+    link_match_minimum_response_fine: 0.1  
+    link_scan_maximum_distance: 1.5
+    loop_search_maximum_distance: 3.0
+    do_loop_closing: true #开启回环检测
+    loop_match_minimum_chain_size: 10           
+    loop_match_maximum_variance_coarse: 3.0  
+    loop_match_minimum_response_coarse: 0.35    
+    loop_match_minimum_response_fine: 0.45
+
+  # | 参数 | 含义 |
+  # |---|---|
+  # | link_match_minimum_response_fine | 普通扫描建立连接的精匹配响应门槛 |
+  # | link_scan_maximum_distance | 普通扫描连接的最大距离参数 |
+  # | ⭐ loop_search_maximum_distance | 搜索回环候选的最大距离参数 |
+  # | ⭐ do_loop_closing | 是否开启回环检测 |
+  # | loop_match_minimum_chain_size | 回环检测所需候选扫描链的最小长度 |
+  # | loop_match_maximum_variance_coarse | 粗匹配允许的最大方差 |
+  # | loop_match_minimum_response_coarse | 粗匹配最低响应 |
+  # | loop_match_minimum_response_fine | 精匹配最低响应 |
+
+
+    #局部扫描匹配的搜索参数
+    # Correlation Parameters - Correlation Parameters
+    correlation_search_space_dimension: 0.5
+    correlation_search_space_resolution: 0.01
+    correlation_search_space_smear_deviation: 0.1 
+
+    #回环匹配的搜索参数
+    # Correlation Parameters - Loop Closure Parameters
+    loop_search_space_dimension: 8.0
+    loop_search_space_resolution: 0.05
+    loop_search_space_smear_deviation: 0.03
+
+  # | 参数后缀 | 含义 |
+  # |---|---|
+  # | dimension | 搜索空间大小 |
+  # | resolution | 搜索空间分辨率 |
+  # | smear_deviation | 匹配栅格中障碍物响应的平滑范围 |
+
+
+    # Scan Matcher Parameters
+    distance_variance_penalty: 0.5      
+    angle_variance_penalty: 1.0    
+
+    fine_search_angle_offset: 0.00349     
+    coarse_search_angle_offset: 0.349   
+    coarse_angle_resolution: 0.0349        
+    minimum_angle_penalty: 0.9
+    minimum_distance_penalty: 0.5
+    use_response_expansion: true
+    min_pass_through: 2
+    occupancy_threshold: 0.1
+
+
+# 这一组可以分成三类。
+
+# 第一类，位姿变化惩罚。
+# - distance_variance_penalty
+# - angle_variance_penalty
+# - minimum_angle_penalty
+# - minimum_distance_penalty
+# 控制匹配候选相对于初始估计的距离与角度偏差对评分的影响。
+
+# 第二类，角度搜索。
+# - fine_search_angle_offset，精搜索角度范围。
+# - coarse_search_angle_offset，粗搜索角度范围。
+# - coarse_angle_resolution，粗搜索角度分辨率。
+# - use_response_expansion，匹配响应不足时允许扩大搜索。
+# 第三类，栅格地图生成。
+# - min_pass_through，栅格获得足够观测所需的射线经过次数门槛。
+# - occupancy_threshold，用于判断栅格是否被占据的阈值。
